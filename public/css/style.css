@@ -131,7 +131,7 @@ body::before {
 }
 
 a {
-  color: var(--accent-cyan);
+  color: var(--text-accent);
   text-decoration: none;
   transition: color var(--transition-fast);
 }
