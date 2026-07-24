@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: eventportal-deployment
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: eventportal
+
+  template:
+    metadata:
+      labels:
+        app: eventportal
+
+    spec:
+      containers:
+        - name: eventportal
+          image: cr7ankit27/eventportal:v1
+
+          ports:
+            - containerPort: 5000
