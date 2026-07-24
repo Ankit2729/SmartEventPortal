@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Admin dashboard for managing events and bookings on Smart Event Portal.">
+  <title>Admin Panel — Smart Event Portal</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <nav class="navbar" id="main-nav"></nav>
+
+  <div class="page-wrapper">
+    <section class="section">
+      <div class="container">
+        <h1 class="page-title">Admin Dashboard</h1>
+        <p class="page-subtitle">Manage events and monitor bookings</p>
+
+        <!-- Stats -->
+        <div class="stats-grid" id="admin-stats">
+          <div class="card stat-card card-flat">
+            <div class="stat-value purple" id="stat-total-events">0</div>
+            <div class="stat-label">Total Events</div>
+          </div>
+          <div class="card stat-card card-flat">
+            <div class="stat-value cyan" id="stat-total-bookings">0</div>
+            <div class="stat-label">Total Bookings</div>
+          </div>
+          <div class="card stat-card card-flat">
+            <div class="stat-value pink" id="stat-total-tickets">0</div>
+            <div class="stat-label">Tickets Sold</div>
+          </div>
+          <div class="card stat-card card-flat">
+            <div class="stat-value warm" id="stat-total-revenue">₹0</div>
+            <div class="stat-label">Total Revenue</div>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="admin-tabs">
+          <button class="admin-tab active" onclick="switchTab('events')">Manage Events</button>
+          <button class="admin-tab" onclick="switchTab('bookings')">All Bookings</button>
+        </div>
+
+        <!-- Events Panel -->
+        <div class="admin-panel active" id="panel-events">
+          <div class="admin-header">
+            <h2>Events</h2>
+            <button class="btn btn-primary" onclick="openEventForm()">+ Create Event</button>
+          </div>
+          <div id="admin-events-list">
+            <div class="loading-spinner">
+              <div class="spinner"></div>
+              <span>Loading events...</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bookings Panel -->
+        <div class="admin-panel" id="panel-bookings">
+          <div class="admin-header">
+            <h2>All Bookings</h2>
+          </div>
+          <div id="admin-bookings-list">
+            <div class="loading-spinner">
+              <div class="spinner"></div>
+              <span>Loading bookings...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Event Form Modal -->
+  <div class="modal-overlay" id="event-form-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="event-form-title">Create Event</h2>
+        <button class="modal-close" onclick="closeEventForm()">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="event-form" novalidate>
+          <input type="hidden" id="event-form-id">
+
+          <div class="form-group">
+            <label for="ef-title" class="form-label">Event Title</label>
+            <input type="text" id="ef-title" class="form-input" placeholder="Enter event title" required>
+          </div>
+
+          <div class="form-group">
+            <label for="ef-description" class="form-label">Description</label>
+            <textarea id="ef-description" class="form-input form-textarea" placeholder="Describe your event..." required></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="ef-date" class="form-label">Date & Time</label>
+              <input type="datetime-local" id="ef-date" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label for="ef-category" class="form-label">Category</label>
+              <select id="ef-category" class="form-select" required>
+                <option value="">Select category</option>
+                <option value="Music">🎵 Music</option>
+                <option value="Tech">💻 Tech</option>
+                <option value="Sports">⚽ Sports</option>
+                <option value="Art">🎨 Art</option>
+                <option value="Business">💼 Business</option>
+                <option value="Food">🍕 Food</option>
+                <option value="Other">✨ Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="ef-venue" class="form-label">Venue</label>
+            <input type="text" id="ef-venue" class="form-input" placeholder="Event venue and city" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="ef-price" class="form-label">Price (₹)</label>
+              <input type="number" id="ef-price" class="form-input" placeholder="0" min="0" required>
+            </div>
+            <div class="form-group">
+              <label for="ef-seats" class="form-label">Total Seats</label>
+              <input type="number" id="ef-seats" class="form-input" placeholder="100" min="1" required>
+            </div>
+          </div>
+
+          <div class="form-error" id="ef-error" style="text-align:center; margin-bottom: var(--space-md);"></div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeEventForm()">Cancel</button>
+        <button class="btn btn-primary" id="ef-submit-btn" onclick="submitEventForm()">Create Event</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/admin.js"></script>
+
+</body>
+</html>

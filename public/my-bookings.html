@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="View and manage your event bookings. Cancel bookings and track your event history.">
+  <title>My Bookings — Smart Event Portal</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <nav class="navbar" id="main-nav"></nav>
+
+  <div class="page-wrapper">
+    <section class="section">
+      <div class="container">
+        <h1 class="page-title">My Bookings</h1>
+        <p class="page-subtitle">Track all your upcoming and past event bookings</p>
+
+        <div id="bookings-container">
+          <div class="loading-spinner">
+            <div class="spinner"></div>
+            <span>Loading your bookings...</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/bookings.js"></script>
+
+</body>
+</html>

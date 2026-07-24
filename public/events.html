@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Browse and book tickets for upcoming events. Filter by category, date, or venue.">
+  <title>Events — Smart Event Portal</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <nav class="navbar" id="main-nav"></nav>
+
+  <div class="page-wrapper">
+    <section class="section">
+      <div class="container">
+        <div class="section-header" style="text-align:left;">
+          <h2>Browse Events</h2>
+          <p>Find your next unforgettable experience</p>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters-bar" id="filters-bar">
+          <div class="filter-search">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="filter-search" class="form-input" placeholder="Search events by name or keyword...">
+          </div>
+          <select id="filter-category" class="form-select filter-select">
+            <option value="all">All Categories</option>
+            <option value="Music">🎵 Music</option>
+            <option value="Tech">💻 Tech</option>
+            <option value="Sports">⚽ Sports</option>
+            <option value="Art">🎨 Art</option>
+            <option value="Business">💼 Business</option>
+            <option value="Food">🍕 Food</option>
+            <option value="Other">✨ Other</option>
+          </select>
+          <input type="date" id="filter-date" class="form-input filter-select" style="min-width:160px;" title="Filter by date">
+        </div>
+
+        <!-- Events Grid -->
+        <div class="events-grid" id="events-grid">
+          <div class="loading-spinner" style="grid-column: 1 / -1;">
+            <div class="spinner"></div>
+            <span>Loading events...</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Event Detail Modal -->
+  <div class="modal-overlay" id="event-modal">
+    <div class="modal">
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/events.js"></script>
+
+</body>
+</html>
