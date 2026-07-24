@@ -11,26 +11,19 @@ pipeline {
 
         stage('Install Dependencies') {
             steps {
-                bat 'npm install'
+                sh 'npm install'
             }
         }
 
         stage('Build Docker Image') {
             steps {
-                bat 'docker build -t eventportal:v1 .'
+                sh 'docker build -t eventportal:v1 .'
             }
         }
 
         stage('Verify Docker Image') {
             steps {
-                bat 'docker images'
-            }
-        }
-
-        stage('Deploy to Kubernetes') {
-            steps {
-                bat 'kubectl apply -f Kubernetes/deployment.yaml'
-                bat 'kubectl apply -f Kubernetes/service.yaml'
+                sh 'docker images | grep eventportal'
             }
         }
     }
