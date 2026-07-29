@@ -268,8 +268,8 @@ img {
 }
 
 .container-sm {
-  max-width: 480px;
   margin: 0 auto;
+  max-width: 480px;
   padding: 0 var(--space-xl);
 }
 
@@ -1669,4 +1669,13 @@ img {
 .event-detail-info-value {
   font-weight: 600;
   font-size: var(--font-size-sm);
+}
+
+
+
+.version-banner {
+    text-align: center;
+    padding: 12px;
+    font-size: 18px;
+    font-weight: bold;
 }
